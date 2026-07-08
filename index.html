@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #e8e8e8;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: #1e1e1e;
+            border: 1px solid #2c2c2c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* header merah di atas card */
+        .card-header {
+            background: #DA291C;
+            padding: 20px 26px;
+        }
+
+        .card-header h1 {
+            font-size: 18px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            padding: 26px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        #inputLokasi {
+            flex: 1;
+            padding: 11px 14px;
+            font-size: 14px;
+            color: #e8e8e8;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        #inputLokasi::placeholder {
+            color: #777;
+        }
+
+        #inputLokasi:focus {
+            border-color: #DA291C;
+        }
+
+        button {
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: #DA291C;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ef3b2d;
+        }
+
+        #lokasi {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        #lokasi:not(:empty) {
+            padding-bottom: 16px;
+            border-bottom: 1px solid #2c2c2c;
+            margin-bottom: 16px;
+        }
+
+        #lokasi b {
+            color: #fff;
+            font-size: 17px;
+        }
+
+        #tampilan {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h1>Weather App</h1>
+            <h4>Muhammad Taufiqurrohman</h4>
+            <h4>20250140233</h4>
+        </div>
+        <div class="card-body">
+            <div class="search-box">
+                <input type="text" id="inputLokasi" placeholder="Masukkan nama kota...">
+                <button onclick="cariCuaca()">Cari</button>
+            </div>
+
+            <div id="lokasi"></div>
+            <div id="tampilan"></div>
+        </div>
+    </div>
+
+    <script>
+        function cariCuaca() {
+            let kota = document.getElementById("inputLokasi").value;
+            const urlapi = "https://api.weatherapi.com/v1/current.json?key=d06eda80cb804767a0724834260807&q=" + kota;
+
+            $.ajax({
+                url: urlapi,
+                type: "GET",
+                success: function(data) {
+                    console.log(data);
+                    const v = document.getElementById("tampilan");
+                    let suhu = data.current.temp_c;
+                    let suhu_f = data.current.temp_f;
+                    let humidity = data.current.humidity;
+                    let lokasi = data.location.name;
+                    let region = data.location.region;
+                    let country = data.location.country;
+                    let latitude = data.location.lat;
+                    let longitude = data.location.lon;
+                    v.innerHTML = "Suhu: " + suhu + "°C / " + suhu_f + "°F<br>Kelembapan: " + humidity + "%";
+                    const l = document.getElementById("lokasi");
+                    l.innerHTML = "<b>" + lokasi + "</b><br>" + region + ", " + country + "<br>Lat: " + latitude + " | Lon: " + longitude;
+                },
+                error : function(error) {
+                    console.log(error);
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
